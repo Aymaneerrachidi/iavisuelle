@@ -1,10 +1,21 @@
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass
-from enum import StrEnum
+from enum import Enum
 from typing import Any
 
 from pydantic import BaseModel, Field
+
+if sys.version_info >= (3, 11):
+    from enum import StrEnum
+else:
+
+    class StrEnum(str, Enum):
+        """Python 3.10 compatibility for the standard-library StrEnum."""
+
+        def __str__(self) -> str:
+            return str(self.value)
 
 
 class Precision(StrEnum):
