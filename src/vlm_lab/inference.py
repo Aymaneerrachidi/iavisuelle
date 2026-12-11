@@ -101,6 +101,15 @@ class CaptionEngine:
                     torch.cuda.empty_cache()
         return loaded
 
+    def clear(self) -> None:
+        """Release cached models and return unused CUDA memory to the allocator."""
+        with self._lock:
+            torch, _, _, _, _ = self._imports()
+            self._cache.clear()
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+
     def caption(
         self,
         image: Image.Image,

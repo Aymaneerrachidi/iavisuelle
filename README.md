@@ -59,6 +59,18 @@ Sur CPU, l’inférence `full` fonctionne en float32. Les modes `int8` et `int4`
 5. Garder constants le GPU, le manifest, `num_beams=3` et `max_new_tokens=40`.
 6. Exporter le CSV depuis le détail de l’expérience et produire les figures du rapport.
 
+Pour le benchmark final résilient aux déconnexions Colab, utiliser le runner autonome :
+
+```bash
+pip install -e ".[ml,data,report]"
+python -m vlm_lab.pipeline \
+  --config configs/benchmark_full.json \
+  --output results/final \
+  --author "Aymane Errachidi"
+```
+
+Chaque prédiction est écrite immédiatement. Relancer la même commande reprend le travail sans dupliquer les lignes. Le warm-up de chaque combinaison modèle/précision est exécuté mais exclu des mesures. Le guide complet est dans [`docs/FINAL_RUNBOOK.md`](docs/FINAL_RUNBOOK.md).
+
 Exemple API :
 
 ```bash

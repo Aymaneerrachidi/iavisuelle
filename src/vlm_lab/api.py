@@ -48,9 +48,7 @@ def services(request: Request) -> Services:
     return cast(Services, request.app.state.services)
 
 
-def problem(
-    status: int, error: str, code: str, details: dict[str, Any] | None = None
-) -> NoReturn:
+def problem(status: int, error: str, code: str, details: dict[str, Any] | None = None) -> NoReturn:
     raise HTTPException(
         status_code=status, detail={"error": error, "code": code, "details": details}
     )

@@ -36,9 +36,18 @@ dev = [
   "mypy>=1.13,<3",
 ]
 data = ["kagglehub>=0.3,<1", "pandas>=2.2,<3"]
+report = [
+  "matplotlib>=3.9,<4",
+  "reportlab>=4.2,<5",
+  "python-pptx>=1.0,<2",
+  "pypdf>=5,<7",
+]
 
 [project.scripts]
 vlm-lab = "vlm_lab.cli:main"
+vlm-benchmark = "vlm_lab.benchmark:main"
+vlm-artifacts = "vlm_lab.artifacts:main"
+vlm-pipeline = "vlm_lab.pipeline:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/vlm_lab"]
@@ -54,6 +63,10 @@ target-version = "py310"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
 ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/vlm_lab/deliverables.py" = ["E501"]
+"notebooks/*.ipynb" = ["E501"]
 
 [tool.mypy]
 python_version = "3.13"
@@ -71,6 +84,8 @@ module = [
   "sacrebleu",
   "rouge_score",
   "rouge_score.*",
+  "reportlab",
+  "reportlab.*",
 ]
 ignore_missing_imports = true
 follow_imports = "skip"
