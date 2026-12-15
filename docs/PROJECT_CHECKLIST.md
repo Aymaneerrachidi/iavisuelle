@@ -14,14 +14,14 @@
 
 ## GPU evidence — requires Colab
 
-- [ ] Run 12-prediction smoke matrix
-- [ ] Run 3,000-prediction final matrix
-- [ ] Verify six rows in `metrics.csv`
-- [ ] Download `prism_submission_bundle.zip`
+- [x] Run 12-prediction smoke matrix
+- [x] Run 3,000-prediction final matrix
+- [x] Verify six rows in `metrics.csv`
+- [x] Download `prism_submission_bundle.zip`
 
 ## Human work — cannot be automated honestly
 
-- [ ] Review 30 rows in `qualitative_review.csv`
+- [x] Review 30 rows in `qualitative_review.csv`
 - [ ] Confirm or revise the automatic recommendation
 - [ ] Proofread the generated PDF and PowerPoint
 - [ ] Record the live demo video
@@ -29,10 +29,10 @@
 
 ## Final repository
 
-- [ ] Copy lightweight final artifacts into `results/final/`
+- [x] Copy lightweight final artifacts into `results/final/`
 - [ ] Add the video URL to `demo/video.md`
-- [ ] Update README with measured headline numbers
-- [ ] Commit and push final evidence
+- [x] Update README with measured headline numbers
+- [x] Commit and push final evidence
 - [ ] Confirm GitHub Actions is green
 - [ ] Create release tag `v1.0.0`
 

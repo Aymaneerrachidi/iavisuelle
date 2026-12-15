@@ -4,6 +4,33 @@ Prism est une plateforme reproductible qui compare deux modèles vision-langage 
 
 > Projet 7 · IA générative visuelle · Option A : produire des légendes exploitables pour documenter ou préparer un jeu LoRA.
 
+## Résultats finaux — Tesla T4
+
+Le benchmark final contient **3 000 prédictions** : 500 images Flickr8k identiques pour deux modèles et trois précisions. Chaque image possède cinq légendes humaines de référence. Les six configurations ont été exécutées sur une Tesla T4 avec le même décodage (`num_beams=3`, 40 nouveaux tokens maximum) et un warm-up exclu des mesures.
+
+| Modèle | Précision | BLEU-4 ↑ | ROUGE-L ↑ | Latence moyenne (ms) ↓ | p95 (ms) ↓ | VRAM pic (Mo) ↓ |
+|---|---|---:|---:|---:|---:|---:|
+| BLIP Base | FP16 | 20,716 | 50,007 | 195,09 | 287,81 | 522,46 |
+| BLIP Base | INT8 | **21,713** | **50,710** | 628,01 | 875,22 | 323,76 |
+| BLIP Base | INT4 | 20,898 | 50,637 | 272,01 | 398,94 | **240,53** |
+| GIT Base | FP16 | 13,689 | 44,202 | **158,39** | **226,12** | 387,80 |
+| GIT Base | INT8 | 13,853 | 44,131 | 681,54 | 985,60 | 283,97 |
+| GIT Base | INT4 | 14,400 | 45,013 | 256,51 | 388,57 | 238,28 |
+
+**Recommandation : BLIP Base INT4.** Par rapport à BLIP FP16, cette configuration réduit la VRAM de pic de **54,0 %** (522,46 → 240,53 Mo) tout en conservant une qualité comparable (+0,18 point BLEU-4 et +0,63 point ROUGE-L). BLIP INT8 obtient le meilleur BLEU-4, mais il est 3,2 fois plus lent en moyenne et consomme davantage de VRAM que BLIP INT4.
+
+Les sorties vérifiables sont dans [`results/final/`](results/final/), le [rapport PDF](report/Prism_rapport_final.pdf) et la [présentation de soutenance](presentation/Prism_soutenance_10min.pptx).
+
+## Conformité au sujet
+
+- dépôt GitHub structuré et journal de projet daté ;
+- modèles fonctionnels sur Colab avec un pic maximal mesuré de 522,46 Mo, très inférieur à 12 Go ;
+- évaluation chiffrée sur 3 000 prédictions et trois figures finales ;
+- démonstration interactive FastAPI lançable depuis `notebooks/05_demo.ipynb` ;
+- rapport de sept pages et soutenance chronométrée de dix minutes.
+
+La correspondance détaillée entre chaque exigence et ses fichiers de preuve est dans [`docs/SUBMISSION_EVIDENCE.md`](docs/SUBMISSION_EVIDENCE.md).
+
 ## Ce qui en fait un projet d’ingénierie
 
 - backend FastAPI versionné avec validation des entrées et erreurs normalisées ;
@@ -136,8 +163,9 @@ data/        téléchargement et fiche des données
 demo/        guide et script de démonstration
 docs/        cartes, éthique et décisions techniques
 notebooks/   parcours Colab/Kaggle numéroté
-report/      rapport final en Markdown
-results/     figures et exports légers
+report/      source Markdown et rapport PDF final de sept pages
+results/     prédictions, métriques, figures et revue humaine finales
+presentation/ PowerPoint de huit diapositives et notes de soutenance
 src/         API, worker, inférence, métriques et frontend
 tests/       tests unitaires et de contrat
 ```

@@ -1,9 +1,9 @@
-# Soutenance
+# Soutenance finale
 
-The final pipeline generates:
+Le benchmark final a généré :
 
-- `Prism_soutenance_10min.pptx` — eight-slide defense deck;
-- `SPEAKER_NOTES.md` — timed notes and likely questions.
+- [`Prism_soutenance_10min.pptx`](Prism_soutenance_10min.pptx) — huit diapositives pour une soutenance de dix minutes ;
+- [`SPEAKER_NOTES.md`](SPEAKER_NOTES.md) — déroulé chronométré et questions probables.
 
-The deck uses the final metrics and figures. Rehearse once with the generated notes, then replace any overly technical phrase with wording natural to the presenter.
+La présentation utilise les métriques et figures du run Tesla T4 de 3 000 prédictions. Il reste à la répéter avec les notes, puis à adapter les formulations au vocabulaire naturel du présentateur.
 

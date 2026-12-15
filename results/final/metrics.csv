@@ -1,0 +1,7 @@
+model_id,precision,samples,bleu4,rouge_l,mean_latency_ms,p95_latency_ms,peak_vram_mb,mean_caption_words
+blip-base,full,500,20.716,50.007,195.09,287.81,522.46,6.89
+blip-base,int8,500,21.713,50.71,628.01,875.22,323.76,7.18
+blip-base,int4,500,20.898,50.637,272.01,398.94,240.53,6.78
+git-base,full,500,13.689,44.202,158.39,226.12,387.8,5.94
+git-base,int8,500,13.853,44.131,681.54,985.6,283.97,5.84
+git-base,int4,500,14.4,45.013,256.51,388.57,238.28,5.86

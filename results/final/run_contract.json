@@ -1,0 +1,18 @@
+{
+  "model_ids": [
+    "blip-base",
+    "git-base"
+  ],
+  "precisions": [
+    "full",
+    "int8",
+    "int4"
+  ],
+  "sample_limit": 500,
+  "options": {
+    "max_new_tokens": 40,
+    "num_beams": 3,
+    "temperature": 1.0
+  },
+  "manifest_sha256": "e78d81ec455d0fcf13f1bc02c0bcbf56413108d5436165d3338dbb7925dbaad5"
+}

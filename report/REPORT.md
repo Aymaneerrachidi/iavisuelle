@@ -1,13 +1,13 @@
 # Prism : impact de la quantification sur deux VLMs légers de légendage
 
 **Projet 7 — IA générative visuelle**  
-Équipe : _à compléter_ · Année universitaire : 2026–2027
+Auteur : Aymane Errachidi · Année universitaire : 2026–2027
 
-> Ce document est la source du rapport final de 6 à 8 pages. Les emplacements `[RÉSULTAT]` doivent être remplacés après l’expérience complète ; aucun chiffre n’est prérempli sans mesure.
+> Le rapport final mis en page est disponible dans [`Prism_rapport_final.pdf`](Prism_rapport_final.pdf). Tous les chiffres ci-dessous proviennent du benchmark final versionné dans `results/final/`.
 
 ## Résumé
 
-Ce projet étudie le compromis entre qualité linguistique et coût d’inférence de petits modèles vision-langage. Nous comparons BLIP Base et GIT Base sur un sous-ensemble déterministe de 500 images Flickr8k, en pleine précision, 8 bits et 4 bits. La plateforme Prism exécute les six configurations selon un protocole identique, conserve chaque prédiction et mesure BLEU-4, ROUGE-L, latence et mémoire. L’objectif n’est pas de désigner un modèle universellement meilleur, mais d’identifier la configuration la plus efficace sous une contrainte de 12 Go de VRAM. `[RÉSULTAT PRINCIPAL EN UNE PHRASE]`.
+Ce projet étudie le compromis entre qualité linguistique et coût d’inférence de petits modèles vision-langage. Nous comparons BLIP Base et GIT Base sur un sous-ensemble déterministe de 500 images Flickr8k, en pleine précision, 8 bits et 4 bits. La plateforme Prism exécute les six configurations selon un protocole identique, conserve chaque prédiction et mesure BLEU-4, ROUGE-L, latence et mémoire. L’objectif n’est pas de désigner un modèle universellement meilleur, mais d’identifier la configuration la plus efficace sous une contrainte de 12 Go de VRAM. **BLIP Base INT4 est le meilleur compromis observé : sa VRAM baisse de 54,0 % par rapport à BLIP FP16, sans perte de qualité agrégée.**
 
 ## 1. Problématique
 
@@ -27,7 +27,7 @@ Nous utilisons les poids publics `Salesforce/blip-image-captioning-base` et `mic
 
 Flickr8k contient environ 8 000 images avec cinq légendes humaines en anglais par image. Le script de préparation regroupe ces cinq références, trie les identifiants, applique une permutation déterministe avec la seed 42, puis écrit un manifest de test dont l’empreinte SHA-256 est conservée. Nous sélectionnons les 500 premières images du manifest pour le benchmark final.
 
-Les six configurations partagent exactement les mêmes images et paramètres : beam search de taille 3, maximum 40 nouveaux tokens, température 1, aucune adaptation. L’exécution a lieu sur `[GPU]`, avec `[VRAM]` Go, versions `[CUDA / PyTorch / Transformers]`. Un seul worker GPU est utilisé. Le modèle peut rester en cache entre deux images ; la latence rapportée exclut donc le téléchargement et le chargement initial, mais la mémoire comprend les poids chargés.
+Les six configurations partagent exactement les mêmes images et paramètres : beam search de taille 3, maximum 40 nouveaux tokens, température 1, aucune adaptation. L’exécution a lieu sur une **Tesla T4 de 14,56 Go**, avec CUDA 13.0, PyTorch 2.14.1 et Transformers 4.57.6. Un seul worker GPU est utilisé. Le modèle peut rester en cache entre deux images ; la latence rapportée exclut donc le téléchargement et le chargement initial, mais la mémoire comprend les poids chargés.
 
 ### 3.1 Métriques
 
@@ -41,22 +41,24 @@ Les configurations JSON, le hash du manifest, chaque prédiction et la version d
 
 | Modèle | Précision | BLEU-4 ↑ | ROUGE-L ↑ | Latence p95 (ms) ↓ | VRAM pic (Mo) ↓ |
 |---|---|---:|---:|---:|---:|
-| BLIP Base | FP16 | [RÉSULTAT] | [RÉSULTAT] | [RÉSULTAT] | [RÉSULTAT] |
-| BLIP Base | INT8 | [RÉSULTAT] | [RÉSULTAT] | [RÉSULTAT] | [RÉSULTAT] |
-| BLIP Base | INT4 | [RÉSULTAT] | [RÉSULTAT] | [RÉSULTAT] | [RÉSULTAT] |
-| GIT Base | FP16 | [RÉSULTAT] | [RÉSULTAT] | [RÉSULTAT] | [RÉSULTAT] |
-| GIT Base | INT8 | [RÉSULTAT] | [RÉSULTAT] | [RÉSULTAT] | [RÉSULTAT] |
-| GIT Base | INT4 | [RÉSULTAT] | [RÉSULTAT] | [RÉSULTAT] | [RÉSULTAT] |
+| BLIP Base | FP16 | 20,716 | 50,007 | 287,81 | 522,46 |
+| BLIP Base | INT8 | 21,713 | 50,710 | 875,22 | 323,76 |
+| BLIP Base | INT4 | 20,898 | 50,637 | 398,94 | 240,53 |
+| GIT Base | FP16 | 13,689 | 44,202 | 226,12 | 387,80 |
+| GIT Base | INT8 | 13,853 | 44,131 | 985,60 | 283,97 |
+| GIT Base | INT4 | 14,400 | 45,013 | 388,57 | 238,28 |
 
-**Figure 1.** Qualité en fonction de la VRAM — insérer `results/quality_vs_vram.png`.  
-**Figure 2.** Distribution des latences — insérer `results/latency_boxplot.png`.  
-**Figure 3.** Six exemples comparés — insérer `results/qualitative_grid.png`.
+**Figure 1.** Qualité en fonction de la VRAM — `../results/final/quality_vs_vram.png`.
 
-Rapporter les variations relatives par rapport à FP16, ainsi que les intervalles bootstrap si le temps le permet. Ne pas conclure uniquement à partir de différences inférieures à la variabilité observée.
+**Figure 2.** Distribution des latences — `../results/final/latency_boxplot.png`.
+
+**Figure 3.** Six exemples comparés — `../results/final/qualitative_grid.png`.
+
+Par rapport à BLIP FP16, INT4 réduit la VRAM de pic de 54,0 % et augmente légèrement BLEU-4 de 0,18 point. INT8 réduit la VRAM de 38,0 % et obtient le meilleur BLEU-4, mais sa latence moyenne est multipliée par 3,2. Pour GIT, INT4 réduit la VRAM de 38,6 %, améliore BLEU-4 de 0,71 point et reste plus lent que FP16. Ces écarts de qualité modestes doivent être lus avec la revue humaine, pas comme une preuve de supériorité sémantique.
 
 ## 5. Discussion
 
-`[INTERPRÉTER H1–H3 À PARTIR DES RÉSULTATS]`. Une faible variation moyenne peut masquer des changements importants sur le comptage ou les personnes. Pour chaque configuration, discuter un succès représentatif et un échec. Vérifier si les gains mémoire se traduisent réellement par une meilleure déployabilité sous 12 Go, et si la quantification modifie la longueur des sorties.
+H1 est partiellement confirmée : INT8 réduit la VRAM sans perte de qualité moyenne, mais augmente fortement la latence. H2 est confirmée pour le gain mémoire, mais les métriques agrégées ne montrent pas de dégradation systématique en INT4. H3 est confirmée : BLIP INT8 obtient le meilleur BLEU-4, alors que BLIP INT4 offre le compromis retenu grâce à sa VRAM nettement plus faible. La revue humaine de 30 cas de désaccord montre surtout des erreurs d’action et d’objet, ce qui confirme qu’une faible variation moyenne peut masquer des erreurs sémantiques importantes.
 
 La comparaison a quatre limites. Premièrement, les métriques lexicales ne mesurent pas directement la fidélité visuelle. Deuxièmement, Flickr8k est petit, ancien et anglophone. Troisièmement, un seul GPU ne permet pas de généraliser les latences à tout matériel. Enfin, les modèles ont des tailles et préentraînements différents ; l’étude compare des systèmes réels, pas uniquement deux architectures contrôlées.
 
@@ -66,7 +68,7 @@ Une légende automatique peut halluciner un objet ou attribuer à tort un âge, 
 
 ## 7. Conclusion
 
-Prism transforme une comparaison de modèles en expérience reproductible : données figées, matrice de précision, mesures qualité/coût, prédictions auditables et interface de démonstration. `[CONFIGURATION RECOMMANDÉE]` offre le meilleur compromis observé sous la contrainte de 12 Go parce que `[JUSTIFICATION CHIFFRÉE]`. Une extension naturelle consisterait à ajouter CLIPScore, une évaluation humaine en aveugle et un troisième VLM récent, tout en conservant le même contrat expérimental.
+Prism transforme une comparaison de modèles en expérience reproductible : données figées, matrice de précision, mesures qualité/coût, prédictions auditables et interface de démonstration. **BLIP Base INT4** offre le meilleur compromis observé sous la contrainte de 12 Go : BLEU-4 20,898, ROUGE-L 50,637, latence moyenne 272,01 ms et VRAM de pic 240,53 Mo. Une extension naturelle consisterait à ajouter CLIPScore, une évaluation humaine en aveugle et un troisième VLM récent, tout en conservant le même contrat expérimental.
 
 ## Références
 

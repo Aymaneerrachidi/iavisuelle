@@ -1,0 +1,68 @@
+[
+  {
+    "model_id": "blip-base",
+    "precision": "full",
+    "samples": 500,
+    "bleu4": 20.716,
+    "rouge_l": 50.007,
+    "mean_latency_ms": 195.09,
+    "p95_latency_ms": 287.81,
+    "peak_vram_mb": 522.46,
+    "mean_caption_words": 6.89
+  },
+  {
+    "model_id": "blip-base",
+    "precision": "int8",
+    "samples": 500,
+    "bleu4": 21.713,
+    "rouge_l": 50.71,
+    "mean_latency_ms": 628.01,
+    "p95_latency_ms": 875.22,
+    "peak_vram_mb": 323.76,
+    "mean_caption_words": 7.18
+  },
+  {
+    "model_id": "blip-base",
+    "precision": "int4",
+    "samples": 500,
+    "bleu4": 20.898,
+    "rouge_l": 50.637,
+    "mean_latency_ms": 272.01,
+    "p95_latency_ms": 398.94,
+    "peak_vram_mb": 240.53,
+    "mean_caption_words": 6.78
+  },
+  {
+    "model_id": "git-base",
+    "precision": "full",
+    "samples": 500,
+    "bleu4": 13.689,
+    "rouge_l": 44.202,
+    "mean_latency_ms": 158.39,
+    "p95_latency_ms": 226.12,
+    "peak_vram_mb": 387.8,
+    "mean_caption_words": 5.94
+  },
+  {
+    "model_id": "git-base",
+    "precision": "int8",
+    "samples": 500,
+    "bleu4": 13.853,
+    "rouge_l": 44.131,
+    "mean_latency_ms": 681.54,
+    "p95_latency_ms": 985.6,
+    "peak_vram_mb": 283.97,
+    "mean_caption_words": 5.84
+  },
+  {
+    "model_id": "git-base",
+    "precision": "int4",
+    "samples": 500,
+    "bleu4": 14.4,
+    "rouge_l": 45.013,
+    "mean_latency_ms": 256.51,
+    "p95_latency_ms": 388.57,
+    "peak_vram_mb": 238.28,
+    "mean_caption_words": 5.86
+  }
+]

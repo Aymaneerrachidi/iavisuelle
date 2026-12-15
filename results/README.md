@@ -1,8 +1,8 @@
 # Résultats
 
-Ce dossier contient uniquement les artefacts légers destinés au rapport : figures, tableaux CSV agrégés et exemples visuels. Les sorties brutes sont écrites dans `results/runs/` et ignorées par Git.
+Ce dossier contient les artefacts destinés au rapport : figures, tableaux CSV, exemples visuels et preuves reproductibles. Les résultats du benchmark final validé sont versionnés dans [`final/`](final/).
 
-Ne publiez pas de chiffres avant d’avoir exécuté `configs/benchmark_full.json` sur le même GPU et vérifié le manifeste SHA-256. Le projet ne fournit aucun résultat inventé.
+Le benchmark final a été exécuté le 15 décembre 2026 sur une Tesla T4 : 500 images × deux modèles × trois précisions, soit 3 000 prédictions. Le manifest SHA-256, l’environnement logiciel et le contrat d’exécution sont conservés dans `final/`.
 
 Le pipeline final écrit automatiquement :
 

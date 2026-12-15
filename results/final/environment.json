@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-12-15T01:05:49.332083+00:00",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.51.0",
+    "sacrebleu": "2.6.0",
+    "rouge-score": "0.1.2",
+    "vlm-lab": "0.1.0"
+  },
+  "cuda_available": true,
+  "cuda_version": "13.0",
+  "gpu": "Tesla T4",
+  "gpu_total_vram_mb": 14912.69,
+  "git_commit": "5a30d1e4c07fb4051aeca2d9579f1860757b90ef"
+}

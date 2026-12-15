@@ -1,0 +1,14 @@
+{
+  "selection_rule": "Highest BLEU-4; within one point, choose the lowest peak VRAM.",
+  "selected": {
+    "model_id": "blip-base",
+    "precision": "int4",
+    "samples": 500,
+    "bleu4": 20.898,
+    "rouge_l": 50.637,
+    "mean_latency_ms": 272.01,
+    "p95_latency_ms": 398.94,
+    "peak_vram_mb": 240.53,
+    "mean_caption_words": 6.78
+  }
+}

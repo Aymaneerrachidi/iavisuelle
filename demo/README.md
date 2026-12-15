@@ -1,5 +1,11 @@
 # Démonstration (10 minutes)
 
+## Lancement sur Google Colab
+
+Ouvrir [`notebooks/05_demo.ipynb`](../notebooks/05_demo.ipynb), sélectionner un GPU T4 puis exécuter toutes les cellules. La dernière cellule attend que l'API réponde et affiche une URL `Démonstration prête`. Ouvrir cette URL pour utiliser le dashboard sans installer de tunnel public.
+
+Pour la courte vidéo demandée avec le projet, suivre [`RECORDING_CHECKLIST.md`](RECORDING_CHECKLIST.md).
+
 ## Préparation
 
 Lancer le serveur sur un GPU, précharger BLIP avec une image et créer un quick run terminé. Garder une image avec personnes et une image avec plusieurs objets pour montrer les limites.
