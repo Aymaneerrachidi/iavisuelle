@@ -13,7 +13,7 @@ def main() -> None:
     )
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--author", default="Aymane Errachidi")
+    parser.add_argument("--author", default="Aymane Er-Rachidi & Oussama Essalhi")
     parser.add_argument(
         "--analyze-only",
         action="store_true",

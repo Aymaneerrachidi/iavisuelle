@@ -39,7 +39,7 @@ Expected: 8,091 detected images, 8,091 paired images and 1,000 test images.
 !python -m vlm_lab.pipeline \
   --config configs/benchmark_smoke.json \
   --output /content/drive/MyDrive/prism-vlm/smoke \
-  --author "Aymane Errachidi"
+  --author "Aymane Er-Rachidi & Oussama Essalhi"
 ```
 
 This produces 12 predictions: 2 images × 2 models × 3 precisions. Do not start the final run until all six configurations complete.
@@ -50,7 +50,7 @@ This produces 12 predictions: 2 images × 2 models × 3 precisions. Do not start
 !python -m vlm_lab.pipeline \
   --config configs/benchmark_full.json \
   --output /content/drive/MyDrive/prism-vlm/final \
-  --author "Aymane Errachidi"
+  --author "Aymane Er-Rachidi & Oussama Essalhi"
 ```
 
 The run writes each prediction immediately. If Colab disconnects, repeat steps 1–3 and run the same command again. Existing `(image, model, precision)` keys are skipped.
@@ -74,7 +74,7 @@ The automatically generated LoRA JSONL is deliberately named `lora_captions_revi
 !python -m vlm_lab.pipeline \
   --config configs/benchmark_full.json \
   --output /content/drive/MyDrive/prism-vlm/final \
-  --author "Aymane Errachidi" \
+  --author "Aymane Er-Rachidi & Oussama Essalhi" \
   --analyze-only
 ```
 

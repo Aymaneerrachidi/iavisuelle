@@ -1,9 +1,11 @@
 # Prism : impact de la quantification sur deux VLMs légers de légendage
 
 **Projet 7 — IA générative visuelle**  
-Auteur : Aymane Errachidi · Année universitaire : 2026–2027
+Réalisé par : Aymane Er-Rachidi et Oussama Essalhi
 
-> Le rapport final mis en page est disponible dans [`Prism_rapport_final.pdf`](Prism_rapport_final.pdf). Tous les chiffres ci-dessous proviennent du benchmark final versionné dans `results/final/`.
+Encadrant : Elhassouni Mohamed · Année universitaire : 2026–2027
+
+> Le rapport final professionnel est écrit en LaTeX dans [`rapport_final.tex`](rapport_final.tex) et compilé dans [`Prism_rapport_final.pdf`](Prism_rapport_final.pdf). Tous les chiffres ci-dessous proviennent du benchmark final versionné dans `results/final/`.
 
 ## Résumé
 
@@ -35,7 +37,7 @@ BLEU-4 compare les n-grammes de la légende aux cinq références ; ROUGE-L mesu
 
 ### 3.2 Reproductibilité
 
-Les configurations JSON, le hash du manifest, chaque prédiction et la version de l’API sont conservés. Les gros fichiers et poids restent hors Git. Le backend valide les images, rend les erreurs structurées et persiste les runs dans SQLite. Les tests de contrat remplacent les poids par un moteur déterministe : la CI reste rapide et ne dépend pas de Hugging Face.
+Les configurations JSON, le hash du manifest, chaque prédiction et la version de l’API sont conservés. Les gros fichiers et poids restent hors Git. Le backend valide les images, rend les erreurs structurées et persiste les runs dans SQLite. Les tests de contrat remplacent les poids par un moteur déterministe : la vérification locale reste rapide et ne dépend pas de Hugging Face.
 
 ## 4. Résultats
 

@@ -12,7 +12,7 @@ labels: documentation
 - [ ] Ten-minute rehearsal completed
 - [ ] Demo video recorded and link added
 - [ ] README contains measured headline results
-- [ ] CI is green
+- [ ] Local tests, lint and type checking are green
 - [ ] Final evidence committed without datasets or weights
 - [ ] `v1.0.0` tag created
 

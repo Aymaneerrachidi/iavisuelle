@@ -1,0 +1,356 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1.65cm,headheight=16pt,footskip=24pt]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{caption}
+\graphicspath{{../results/final/}}
+
+\definecolor{PrismInk}{HTML}{101A2B}
+\definecolor{PrismBlue}{HTML}{315EFB}
+\definecolor{PrismCyan}{HTML}{36C8D8}
+\definecolor{PrismCoral}{HTML}{F26B5E}
+\definecolor{PrismPaper}{HTML}{F3F6F8}
+\definecolor{PrismMuted}{HTML}{617086}
+\definecolor{PrismLine}{HTML}{D9E0E8}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=PrismBlue,
+  urlcolor=PrismBlue,
+  pdftitle={Prism -- VLMs légers pour le légendage d'images},
+  pdfauthor={Aymane Er-Rachidi et Oussama Essalhi}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=5mm,itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont={bf,color=PrismInk}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\color{PrismMuted}\textbf{PRISM} · Projet 7 · IA générative visuelle}
+\fancyhead[R]{\scriptsize\color{PrismMuted}BLIP Base · GIT Base · FP16 / INT8 / INT4}
+\fancyfoot[L]{\scriptsize\color{PrismMuted}A. Er-Rachidi · O. Essalhi}
+\fancyfoot[R]{\scriptsize\color{PrismMuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\pagetitle}[2]{%
+  {\color{PrismBlue}\small\bfseries #1}\par
+  {\color{PrismInk}\LARGE\bfseries #2}\par
+  \vspace{2mm}\color{PrismLine}\rule{\linewidth}{0.7pt}\color{PrismInk}\vspace{3mm}
+}
+
+\newcommand{\metricbox}[3]{%
+  \begin{tikzpicture}[baseline=(current bounding box.center)]
+    \node[rounded corners=4pt,fill=#1,inner xsep=9pt,inner ysep=7pt,text width=3.5cm] {
+      {\color{white}\fontsize{20}{22}\selectfont\bfseries #2}\par
+      {\color{white}\small #3}
+    };
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+% Page 1 — couverture
+\begin{titlepage}
+  \pagecolor{PrismInk}
+  \color{white}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[PrismBlue] ([xshift=-5.2cm,yshift=-2.0cm]current page.north east) circle (4.3cm);
+    \fill[PrismCyan,opacity=.85] ([xshift=-1.2cm,yshift=-5.8cm]current page.north east) circle (2.0cm);
+    \fill[PrismCoral] ([xshift=1.0cm,yshift=1.0cm]current page.south west) circle (2.8cm);
+  \end{tikzpicture}
+
+  \vspace*{1.1cm}
+  {\color{PrismCyan}\bfseries\large PROJET 7 · IA GÉNÉRATIVE VISUELLE}\par
+  \vspace{2.2cm}
+  {\fontsize{34}{39}\selectfont\bfseries Prism}\par
+  \vspace{3mm}
+  {\fontsize{21}{26}\selectfont\bfseries Impact de la quantification sur deux VLMs légers de légendage}\par
+  \vspace{8mm}
+  {\large BLIP Base · GIT Base · FP16 · INT8 · INT4}\par
+
+  \vfill
+  \begin{minipage}{0.72\linewidth}
+    {\color{PrismCyan}\bfseries RÉALISÉ PAR}\par
+    {\Large\bfseries Aymane Er-Rachidi}\par
+    {\Large\bfseries Oussama Essalhi}\par
+    \vspace{6mm}
+    {\color{PrismCyan}\bfseries ENCADRANT}\par
+    {\large Elhassouni Mohamed}\par
+  \end{minipage}
+  \vspace{1cm}
+  {\small Année universitaire 2026--2027}\par
+\end{titlepage}
+\nopagecolor
+\setcounter{page}{2}
+
+% Page 2 — problème
+\pagetitle{01 · CONTEXTE}{Problématique, objectifs et modèles}
+
+Les modèles vision-langage (VLM) transforment une image en texte. Ils peuvent accélérer
+l'annotation d'un corpus destiné à une LoRA texte-image, mais leur déploiement est contraint
+par la mémoire GPU. La quantification réduit la précision numérique des poids ; elle économise
+de la mémoire, mais peut modifier la légende générée.
+
+\begin{tikzpicture}
+  \node[rounded corners=5pt,fill=PrismPaper,draw=PrismLine,inner sep=10pt,text width=.92\linewidth] {
+    {\color{PrismBlue}\bfseries QUESTION DE RECHERCHE}\par
+    \vspace{2mm}
+    {\large\bfseries Jusqu'où peut-on réduire la précision numérique sans perdre la fidélité des légendes ?}
+  };
+\end{tikzpicture}
+
+\vspace{3mm}
+\textbf{Hypothèses.}
+\begin{itemize}
+  \item \textbf{H1} — INT8 réduit la VRAM sans perte importante de qualité lexicale.
+  \item \textbf{H2} — INT4 maximise le gain mémoire mais peut augmenter certaines erreurs.
+  \item \textbf{H3} — le meilleur score lexical n'est pas forcément le meilleur compromis opérationnel.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{>{\bfseries}l X c l}
+\toprule
+Modèle & Architecture & Paramètres & Modes testés \\
+\midrule
+BLIP Base & Encodeur visuel et décodeur textuel & $\approx$247 M & FP16, INT8, INT4 \\
+GIT Base & Transformer génératif image--texte & $\approx$177 M & FP16, INT8, INT4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les poids publics \texttt{Salesforce/blip-image-captioning-base} et
+\texttt{microsoft/git-base} sont utilisés sans fine-tuning. Ce choix isole l'effet de la
+quantification et respecte la contrainte d'un petit VLM principalement utilisé en inférence.
+
+\vfill
+\textbf{Contribution d'ingénierie :} une plateforme reproductible réunissant API FastAPI,
+dashboard, runner reprenable, contrat d'expérience, métriques, figures et export LoRA contrôlé.
+
+\clearpage
+
+% Page 3 — protocole
+\pagetitle{02 · MÉTHODE}{Données et protocole reproductible}
+
+Flickr8k associe cinq légendes humaines à chaque photographie. Un manifeste déterministe est
+construit avec la seed 42 ; les 500 premières images du split de test sont utilisées pour les
+six configurations, soit \textbf{3 000 prédictions}.
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+  \tikzset{stage/.style={rounded corners=4pt,draw=PrismLine,fill=PrismPaper,minimum height=12mm,text width=2.7cm,align=center,font=\small\bfseries}}
+  \node[stage] (data) {Flickr8k\\500 images};
+  \node[stage,right=of data] (matrix) {Matrice 2 × 3\\BLIP / GIT};
+  \node[stage,right=of matrix] (run) {Inférence\\warm-up exclu};
+  \node[stage,right=of run] (eval) {BLEU, ROUGE\\latence, VRAM};
+  \draw[-{Latex[length=2mm]},PrismBlue,thick] (data) -- (matrix);
+  \draw[-{Latex[length=2mm]},PrismBlue,thick] (matrix) -- (run);
+  \draw[-{Latex[length=2mm]},PrismBlue,thick] (run) -- (eval);
+\end{tikzpicture}
+\end{center}
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{>{\bfseries}l X}
+\toprule
+Variable contrôlée & Valeur \\
+\midrule
+Images & 500, identiques pour chaque configuration \\
+Décodage & beam search = 3, maximum = 40 nouveaux tokens \\
+Quantification & FP16, bitsandbytes INT8, NF4 INT4 avec calcul float16 \\
+Mesures & BLEU-4, ROUGE-L, latence moyenne/p95, RAM et VRAM de pic \\
+Reprise & écriture CSV immédiate, clés déjà traitées ignorées \\
+Matériel & Tesla T4, CUDA 13.0, PyTorch 2.14.1, Transformers 4.57.6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Règle de décision préenregistrée.} Sélectionner le meilleur BLEU-4 ; parmi les
+configurations situées à moins d'un point, choisir celle qui minimise la VRAM de pic.
+
+\textbf{Reproductibilité.} Le dépôt conserve le hash SHA-256 du manifeste, le commit Git,
+l'environnement logiciel, la configuration résolue et chaque prédiction. Les poids et les
+images lourdes ne sont pas versionnés.
+
+\vfill
+\metricbox{PrismBlue}{3 000}{prédictions auditables}\hfill
+\metricbox{PrismCyan}{6}{configurations comparées}\hfill
+\metricbox{PrismCoral}{30}{cas revus humainement}
+
+\clearpage
+
+% Page 4 — résultats qualité mémoire
+\pagetitle{03 · RÉSULTATS}{Qualité lexicale et mémoire GPU}
+
+\begin{table}[h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{llrrrr}
+\toprule
+Modèle & Précision & BLEU-4 $\uparrow$ & ROUGE-L $\uparrow$ & p95 ms $\downarrow$ & VRAM Mo $\downarrow$ \\
+\midrule
+BLIP & FP16 & 20,716 & 50,007 & 287,81 & 522,46 \\
+BLIP & INT8 & \textbf{21,713} & \textbf{50,710} & 875,22 & 323,76 \\
+\rowcolor{PrismPaper} BLIP & INT4 & 20,898 & 50,637 & 398,94 & \textbf{240,53} \\
+GIT & FP16 & 13,689 & 44,202 & \textbf{226,12} & 387,80 \\
+GIT & INT8 & 13,853 & 44,131 & 985,60 & 283,97 \\
+GIT & INT4 & 14,400 & 45,013 & 388,57 & 238,28 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{center}
+\includegraphics[width=.82\linewidth,height=10.4cm,keepaspectratio]{quality_vs_vram.png}
+\captionof{figure}{Compromis entre BLEU-4 et VRAM de pic.}
+\end{center}
+
+\begin{tikzpicture}
+  \node[rounded corners=5pt,fill=PrismBlue,inner sep=9pt,text width=.94\linewidth] {
+    {\color{white}\bfseries DÉCISION — BLIP BASE INT4}\par
+    {\color{white}BLEU-4 20,898 · ROUGE-L 50,637 · VRAM 240,53 Mo. Par rapport à BLIP FP16,
+    la VRAM diminue de 54,0\% et BLEU-4 augmente de 0,18 point.}
+  };
+\end{tikzpicture}
+
+\clearpage
+
+% Page 5 — performance
+\pagetitle{04 · PERFORMANCE}{Latence, mémoire et compromis opérationnel}
+
+\begin{center}
+\includegraphics[width=.9\linewidth,height=10.5cm,keepaspectratio]{latency_boxplot.png}
+\captionof{figure}{Distribution des latences après un warm-up exclu des mesures.}
+\end{center}
+
+\begin{minipage}[t]{.48\linewidth}
+\textbf{Observation principale}
+
+BLIP INT8 obtient le meilleur BLEU-4, mais sa latence moyenne atteint 628,01 ms, soit 3,2 fois
+celle de BLIP FP16. La réduction du nombre de bits ne garantit donc pas une accélération avec
+bitsandbytes sur cette architecture et ce GPU.
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\textbf{Lecture des hypothèses}
+
+H1 est partiellement confirmée : INT8 économise la VRAM sans perte lexicale, mais ralentit
+l'inférence. H2 est confirmée pour la mémoire, pas pour une baisse systématique des scores.
+H3 est confirmée : le meilleur score brut n'est pas le meilleur choix opérationnel.
+\end{minipage}
+
+\vspace{6mm}
+\begin{tikzpicture}
+  \node[rounded corners=5pt,fill=PrismPaper,draw=PrismLine,inner sep=9pt,text width=.94\linewidth] {
+    \textbf{Limite d'interprétation.} BLEU et ROUGE mesurent le recouvrement lexical. Une
+    paraphrase correcte peut être pénalisée, tandis qu'une phrase lexicalement proche peut
+    halluciner un objet, une action ou un attribut. La revue humaine reste indispensable.
+  };
+\end{tikzpicture}
+
+\vfill
+Tous les modes restent très inférieurs à la contrainte de 12 Go de VRAM ; le maximum mesuré
+est 522,46 Mo pour BLIP FP16.
+
+\clearpage
+
+% Page 6 — qualitatif
+\pagetitle{05 · ANALYSE QUALITATIVE}{Ce que les moyennes ne montrent pas}
+
+La grille ci-dessous cible les images produisant les formulations les plus divergentes. Les
+30 cas sélectionnés ont été relus humainement pour identifier les erreurs dominantes.
+
+\begin{center}
+\includegraphics[width=.86\linewidth,height=13.6cm,keepaspectratio]{qualitative_grid.png}
+\captionof{figure}{Six exemples comparés aux cinq légendes humaines de Flickr8k.}
+\end{center}
+
+\begin{minipage}[t]{.32\linewidth}
+\centering
+{\color{PrismBlue}\fontsize{24}{26}\selectfont\bfseries 12}\par
+erreurs d'action
+\end{minipage}
+\begin{minipage}[t]{.32\linewidth}
+\centering
+{\color{PrismCoral}\fontsize{24}{26}\selectfont\bfseries 11}\par
+erreurs d'objet
+\end{minipage}
+\begin{minipage}[t]{.32\linewidth}
+\centering
+{\color{PrismCyan}\fontsize{24}{26}\selectfont\bfseries 18}\par
+cas de sévérité 2 ou 3
+\end{minipage}
+
+\vspace{5mm}
+Les erreurs observées concernent notamment une roue unique décrite comme un vélo, un saut
+transformé en simple déplacement et des objets inventés. Ces cas justifient le statut
+\texttt{review\_required} de l'export LoRA.
+
+\clearpage
+
+% Page 7 — conclusion
+\pagetitle{06 · CONCLUSION}{Un choix mesuré, reproductible et révisable}
+
+\begin{tikzpicture}
+  \node[rounded corners=6pt,fill=PrismInk,inner sep=12pt,text width=.92\linewidth] {
+    {\color{PrismCyan}\small\bfseries CONFIGURATION RETENUE}\par
+    {\color{white}\fontsize{25}{28}\selectfont\bfseries BLIP Base · INT4}\par
+    \vspace{2mm}
+    {\color{white}BLEU-4 20,898 · ROUGE-L 50,637 · latence moyenne 272,01 ms · VRAM 240,53 Mo}
+  };
+\end{tikzpicture}
+
+\vspace{5mm}
+BLIP INT4 offre le meilleur compromis observé sous la règle préenregistrée : il conserve une
+qualité comparable à FP16, réduit fortement la mémoire et reste compatible avec un GPU très
+inférieur à 12 Go. Cette conclusion est spécifique à Flickr8k, aux versions logicielles et à la
+Tesla T4 documentées ; elle ne prétend pas établir une supériorité universelle.
+
+\textbf{Éthique et usage prévu.}
+\begin{itemize}
+  \item une légende peut halluciner un objet, une identité, un âge ou une intention ;
+  \item les sorties servent de pré-annotations et non de vérité terrain ;
+  \item les images contenant des personnes doivent être vérifiées en priorité ;
+  \item les données, poids et licences d'origine ne sont pas redistribués.
+\end{itemize}
+
+\textbf{Perspectives.} Ajouter CLIPScore, une évaluation humaine en aveugle, un troisième VLM
+récent et une mesure de consommation énergétique, en conservant le même contrat expérimental.
+
+\textbf{Références}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,label={\arabic*.}]
+  \item Li et al., \textit{BLIP: Bootstrapping Language-Image Pre-training}, ICML, 2022.
+  \item Wang et al., \textit{GIT: A Generative Image-to-text Transformer}, 2022.
+  \item Hodosh et al., \textit{Framing Image Description as a Ranking Task}, JAIR, 2013.
+  \item Papineni et al., \textit{BLEU}, ACL, 2002.
+  \item Lin, \textit{ROUGE}, 2004.
+\end{enumerate}
+
+\vfill
+\begin{center}
+\color{PrismMuted}\small
+Code, prédictions, métriques, figures et protocole :
+\href{https://github.com/Aymaneerrachidi/iavisuelle}{github.com/Aymaneerrachidi/iavisuelle}
+\end{center}
+
+\end{document}

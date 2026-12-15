@@ -236,7 +236,7 @@ def generate_artifacts(
     predictions_path: Path,
     output_dir: Path,
     *,
-    author: str = "Aymane Errachidi",
+    author: str = "Aymane Er-Rachidi & Oussama Essalhi",
 ) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
     rows = load_predictions(predictions_path)
@@ -262,7 +262,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate submission artifacts from predictions.")
     parser.add_argument("--predictions", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--author", default="Aymane Errachidi")
+    parser.add_argument("--author", default="Aymane Er-Rachidi & Oussama Essalhi")
     args = parser.parse_args()
     bundle = generate_artifacts(args.predictions, args.output, author=args.author)
     print(f"Bundle: {bundle}")

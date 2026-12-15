@@ -19,7 +19,7 @@ Le benchmark final contient **3 000 prédictions** : 500 images Flickr8k identiq
 
 **Recommandation : BLIP Base INT4.** Par rapport à BLIP FP16, cette configuration réduit la VRAM de pic de **54,0 %** (522,46 → 240,53 Mo) tout en conservant une qualité comparable (+0,18 point BLEU-4 et +0,63 point ROUGE-L). BLIP INT8 obtient le meilleur BLEU-4, mais il est 3,2 fois plus lent en moyenne et consomme davantage de VRAM que BLIP INT4.
 
-Les sorties vérifiables sont dans [`results/final/`](results/final/), le [rapport PDF](report/Prism_rapport_final.pdf) et la [présentation de soutenance](presentation/Prism_soutenance_10min.pptx).
+Les sorties vérifiables sont dans [`results/final/`](results/final/), le [rapport LaTeX](report/rapport_final.tex), le [rapport PDF](report/Prism_rapport_final.pdf) et la [présentation professionnelle](presentation/Prism_soutenance_10min.pptx).
 
 ## Conformité au sujet
 
@@ -39,7 +39,7 @@ La correspondance détaillée entre chaque exigence et ses fichiers de preuve es
 - matrice contrôlée `2 modèles × 3 précisions × N images` ;
 - métriques BLEU-4, ROUGE-L, latence moyenne/p95, RAM et VRAM de pic ;
 - frontend responsive same-origin, export CSV et inspection des prédictions ;
-- tests unitaires, tests de contrat API, CI, Docker et configuration Colab/Kaggle ;
+- tests unitaires, tests de contrat API, vérification locale, Docker et configuration Colab/Kaggle ;
 - documentation données, modèle, éthique et rapport académique.
 
 ## Architecture
@@ -93,7 +93,7 @@ pip install -e ".[ml,data,report]"
 python -m vlm_lab.pipeline \
   --config configs/benchmark_full.json \
   --output results/final \
-  --author "Aymane Errachidi"
+  --author "Aymane Er-Rachidi & Oussama Essalhi"
 ```
 
 Chaque prédiction est écrite immédiatement. Relancer la même commande reprend le travail sans dupliquer les lignes. Le warm-up de chaque combinaison modèle/précision est exécuté mais exclu des mesures. Le guide complet est dans [`docs/FINAL_RUNBOOK.md`](docs/FINAL_RUNBOOK.md).
@@ -163,7 +163,7 @@ data/        téléchargement et fiche des données
 demo/        guide et script de démonstration
 docs/        cartes, éthique et décisions techniques
 notebooks/   parcours Colab/Kaggle numéroté
-report/      source Markdown et rapport PDF final de sept pages
+report/      source LaTeX, notes Markdown et rapport PDF final de sept pages
 results/     prédictions, métriques, figures et revue humaine finales
 presentation/ PowerPoint de huit diapositives et notes de soutenance
 src/         API, worker, inférence, métriques et frontend

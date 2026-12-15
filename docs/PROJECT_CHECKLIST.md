@@ -10,7 +10,7 @@
 - [x] Strict run-contract and environment checks
 - [x] Automated metrics, figures and LoRA export
 - [x] Automated seven-page report and eight-slide deck
-- [x] Tests, typing, lint, CI, Docker and packaging
+- [x] Tests, typing, lint, local verification, Docker and packaging
 
 ## GPU evidence — requires Colab
 
@@ -22,7 +22,7 @@
 ## Human work — cannot be automated honestly
 
 - [x] Review 30 rows in `qualitative_review.csv`
-- [ ] Confirm or revise the automatic recommendation
+- [x] Confirm BLIP Base INT4 as the final recommendation
 - [ ] Proofread the generated PDF and PowerPoint
 - [ ] Record the live demo video
 - [ ] Rehearse the ten-minute defense
@@ -33,6 +33,6 @@
 - [ ] Add the video URL to `demo/video.md`
 - [x] Update README with measured headline numbers
 - [x] Commit and push final evidence
-- [ ] Confirm GitHub Actions is green
+- [x] Remove GitHub Actions at the team's request
 - [ ] Create release tag `v1.0.0`
 

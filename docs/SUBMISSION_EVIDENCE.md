@@ -12,7 +12,7 @@ Ce document relie chaque exigence du sujet à une preuve vérifiable dans le dé
 - paramètres versionnés dans `configs/` ;
 - résultats finaux dans `results/final/` ;
 - rapport dans `report/` et soutenance dans `presentation/` ;
-- tests dans `tests/`, workflow CI dans `.github/workflows/` et modèles d'issues dans `.github/ISSUE_TEMPLATE/` ;
+- tests dans `tests/`, commandes de vérification locale et modèles d'issues dans `.github/ISSUE_TEMPLATE/` ;
 - journal daté dans [`PROJECT_LOG.md`](PROJECT_LOG.md).
 
 Commande de vérification :
@@ -58,7 +58,8 @@ L'application FastAPI permet de charger une image, choisir BLIP ou GIT, choisir 
 
 ## 5. Rapport et soutenance
 
-- rapport final de **7 pages** : [`../report/Prism_rapport_final.pdf`](../report/Prism_rapport_final.pdf) ;
+- source LaTeX : [`../report/rapport_final.tex`](../report/rapport_final.tex) ;
+- rapport final compilé de **7 pages** : [`../report/Prism_rapport_final.pdf`](../report/Prism_rapport_final.pdf) ;
 - soutenance de **8 diapositives / 10 minutes** : [`../presentation/Prism_soutenance_10min.pptx`](../presentation/Prism_soutenance_10min.pptx) ;
 - notes chronométrées : [`../presentation/SPEAKER_NOTES.md`](../presentation/SPEAKER_NOTES.md).
 

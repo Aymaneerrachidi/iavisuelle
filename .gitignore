@@ -17,4 +17,9 @@ results/runs/
 .ipynb_checkpoints/
 node_modules/
 dist/
+report/rapport_final.pdf
+report/*.aux
+report/*.log
+report/*.out
+report/*.xdv
 

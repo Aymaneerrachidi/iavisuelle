@@ -520,7 +520,7 @@ def build_defense_deck(output_dir: Path, *, author: str) -> Path:
             "FastAPI + worker mono-GPU + SQLite pour la démonstration",
             "Runner autonome CSV pour les expériences longues",
             "Chaque ligne est persistée immédiatement ; un run interrompu reprend",
-            "Tests, CI, Docker, contrats d’API et limites de fichiers",
+            "Tests locaux, Docker, contrats d’API et limites de fichiers",
         ],
     )
     # 5. Quality chart
